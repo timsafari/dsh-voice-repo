@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Community voice plugins",
+    "ru": "Голосовые плагины сообщества",
+    "zh": "社区语音插件"
+  },
+  "description": {
+    "en": "Local speech recognition and voice input plugins for DeepSeek Harness.",
+    "ru": "Локальное распознавание речи и голосовой ввод для DeepSeek Harness.",
+    "zh": "DeepSeek Harness 的本地语音识别与语音输入插件。"
+  },
+  "metadata": {
+    "categories": {
+      "speech": {
+        "title": {
+          "en": "Speech",
+          "ru": "Речь",
+          "zh": "语音"
+        }
+      }
+    },
+    "labels": {
+      "offline": {
+        "title": {
+          "en": "Offline",
+          "ru": "Офлайн",
+          "zh": "离线"
+        }
+      },
+      "russian": {
+        "title": {
+          "en": "Russian",
+          "ru": "Русский",
+          "zh": "俄语"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "@local/dsh-whisper-voice-input",
+      "title": {
+        "en": "Whisper voice input (Russian)",
+        "ru": "Голосовой ввод Whisper (русский)",
+        "zh": "Whisper 语音输入（俄语）"
+      },
+      "description": {
+        "en": "Local Whisper dictation that types while you speak, with a «Действуй» voice action trigger.",
+        "ru": "Локальная диктовка Whisper, печатающая текст во время речи, и голосовой триггер «Действуй».",
+        "zh": "本地 Whisper 听写，边说边打字，支持 «Действуй» 语音触发词。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8cmVjdCBmaWxsPSJub25lIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0Ii8+CiAgPHJlY3QgeD0iOSIgeT0iMyIgd2lkdGg9IjYiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSIjN2MzYWVkIi8+CiAgPHBhdGggZD0iTTYgMTFhNiA2IDAgMCAwIDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMTIiIHkxPSIxNyIgeDI9IjEyIiB5Mj0iMjAuNSIgc3Ryb2tlPSIjN2MzYWVkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSI4LjUiIHkxPSIyMC41IiB4Mj0iMTUuNSIgeTI9IjIwLjUiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "Timur Safargaliev",
+      "metadata": {
+        "category": "speech",
+        "keywords": [
+          "whisper",
+          "speech",
+          "voice",
+          "dictation",
+          "russian",
+          "offline",
+          "sherpa-onnx"
+        ],
+        "labels": [
+          "offline",
+          "russian"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.3.3",
+          "publishTimestamp": 1796662536,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/timsafari/dsh-voice-repo",
+            "commit": "7435f193b99b12c45f0d751f17f93c5c384d373b"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        }
+      ],
+      "repository": {
+        "url": "https://github.com/timsafari/dsh-voice-repo"
+      },
+      "homepage": "https://github.com/timsafari/dsh-voice-repo"
+    }
+  ]
+}
