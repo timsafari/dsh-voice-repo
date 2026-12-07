@@ -77,7 +77,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/timsafari/dsh-voice-repo",
-            "commit": "7435f193b99b12c45f0d751f17f93c5c384d373b"
+            "commit": "50f1bbdd1f956ecb43e0ba9d72436435d3f488c4"
           },
           "engines": {
             "dsh": "0.2.2-rc.5"
