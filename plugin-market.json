@@ -40,7 +40,7 @@
   },
   "plugins": [
     {
-      "name": "@local/dsh-whisper-voice-input",
+      "name": "@timsafari/dsh-whisper-voice-input",
       "title": {
         "en": "Whisper voice input (Russian)",
         "ru": "Голосовой ввод Whisper (русский)",
@@ -72,12 +72,11 @@
       },
       "versions": [
         {
-          "version": "0.3.3",
-          "publishTimestamp": 1796662536,
+          "version": "0.4.0",
+          "publishTimestamp": 1796681477,
           "source": {
-            "type": "git",
-            "url": "https://github.com/timsafari/dsh-voice-repo",
-            "commit": "50f1bbdd1f956ecb43e0ba9d72436435d3f488c4"
+            "type": "npm",
+            "registry": "https://registry.npmjs.org"
           },
           "engines": {
             "dsh": "0.2.2-rc.5"
