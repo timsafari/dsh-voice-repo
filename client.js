@@ -1,6 +1,6 @@
 /** Voice input: live dictation that types the transcript while you speak, plus the «Действуй» action trigger. */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-whisper-voice-input',
+  id: '@timsafari/dsh-whisper-voice-input',
   factory(require) {
     const React = require('react');
     const { useEffect, useRef, useState } = React;

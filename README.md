@@ -30,6 +30,32 @@
 Silicon проверено; Windows x64 и Linux должны работать через `sherpa-onnx-node`, но не
 проверялись. Node.js + pnpm нужны только для сборки из исходников.
 
+### Вариант 1 — из npm (рекомендуется)
+
+1. В DSH откройте **Plugins → Add plugin** и введите имя пакета:
+
+   ```
+   @timsafari/dsh-whisper-voice-input
+   ```
+
+   либо в терминале: `dsh plugin add @timsafari/dsh-whisper-voice-input`.
+
+2. Если установка спросит разрешение на build-скрипты — подтвердите: скрипт `prepare`
+   собирает `lib/` через esbuild. Строка провайдера с путём кеша моделей подключается
+   автоматически из `cordis.patch.yml` пакета.
+3. Перезапустите DSH. В панели голосового ввода выберите провайдера **Whisper** и язык
+   **русский**. При первой записи скачается выбранная модель (см. таблицу ниже) и
+   проверится по SHA-256; дальше всё работает офлайн.
+
+### Вариант 2 — через каталог Discover (market-индекс)
+
+1. **Plugins → Experimental plugins** → включите **Custom plugin indexes**.
+2. Вкладка **Discover** → **Add index source** → добавьте URL:
+   `https://raw.githubusercontent.com/timsafari/dsh-voice-repo/main/plugin-market.json`
+3. Нажмите **Install** у карточки «Whisper voice input (Russian)».
+
+### Вариант 3 — из исходников (разработка)
+
 1. Склонируйте репозиторий и соберите:
 
    ```bash
@@ -49,12 +75,12 @@ Silicon проверено; Windows x64 и Linux должны работать �
        "profile": {
          "bundles": [
            "…",
-           "@local/dsh-whisper-voice-input"
+           "@timsafari/dsh-whisper-voice-input"
          ]
        }
      },
      "dependencies": {
-       "@local/dsh-whisper-voice-input": "link:/absolute/path/to/whisper-voice"
+       "@timsafari/dsh-whisper-voice-input": "link:/absolute/path/to/whisper-voice"
      }
    }
    ```
@@ -64,7 +90,7 @@ Silicon проверено; Windows x64 и Linux должны работать �
    ```yaml
    - insert:
        - id: speech-to-text-whisper
-         name: '@local/dsh-whisper-voice-input'
+         name: '@timsafari/dsh-whisper-voice-input'
          config:
            dataRoot: !!js dshHomePath('speech-to-text', 'whisper')
    ```

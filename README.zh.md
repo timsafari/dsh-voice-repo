@@ -27,6 +27,30 @@
 Windows x64 与 Linux 理论上可通过 `sherpa-onnx-node` 运行但未验证。仅从源码构建时才需要
 Node.js 和 pnpm。
 
+### 方式一 — 从 npm 安装（推荐）
+
+1. 在 DSH 中打开 **Plugins → Add plugin**，输入包名：
+
+   ```
+   @timsafari/dsh-whisper-voice-input
+   ```
+
+   或在终端执行：`dsh plugin add @timsafari/dsh-whisper-voice-input`。
+
+2. 若安装程序询问是否运行构建脚本，请确认：`prepare` 脚本会用 esbuild 构建 `lib/`。
+   包内自带的 `cordis.patch.yml` 会自动挂载带模型缓存路径的提供方行。
+3. 重启 DSH。在语音输入面板中选择 **Whisper** 提供方与语言（默认俄语）。首次录音会
+   下载所选模型（见下表）并做哈希校验，之后完全离线运行。
+
+### 方式二 — 通过 Discover 目录（market 索引）
+
+1. **Plugins → Experimental plugins** → 启用 **Custom plugin indexes**。
+2. **Discover** 标签页 → **Add index source** → 添加 URL：
+   `https://raw.githubusercontent.com/timsafari/dsh-voice-repo/main/plugin-market.json`
+3. 在 «Whisper voice input (Russian)» 卡片上点击 **Install**。
+
+### 方式三 — 从源码（开发）
+
 1. 克隆并构建：
 
    ```bash
@@ -46,12 +70,12 @@ Node.js 和 pnpm。
        "profile": {
          "bundles": [
            "…",
-           "@local/dsh-whisper-voice-input"
+           "@timsafari/dsh-whisper-voice-input"
          ]
        }
      },
      "dependencies": {
-       "@local/dsh-whisper-voice-input": "link:/absolute/path/to/whisper-voice"
+       "@timsafari/dsh-whisper-voice-input": "link:/absolute/path/to/whisper-voice"
      }
    }
    ```
@@ -61,7 +85,7 @@ Node.js 和 pnpm。
    ```yaml
    - insert:
        - id: speech-to-text-whisper
-         name: '@local/dsh-whisper-voice-input'
+         name: '@timsafari/dsh-whisper-voice-input'
          config:
            dataRoot: !!js dshHomePath('speech-to-text', 'whisper')
    ```

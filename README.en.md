@@ -31,6 +31,33 @@ Requirements: **DeepSeek Harness Desktop** (developed against 0.2.2-rc.5); macOS
 Apple Silicon verified, Windows x64 and Linux should work through `sherpa-onnx-node`
 but are unverified. Node.js and pnpm are only needed to build from source.
 
+### Option 1 — from npm (recommended)
+
+1. In DSH open **Plugins → Add plugin** and enter the package name:
+
+   ```
+   @timsafari/dsh-whisper-voice-input
+   ```
+
+   or in a terminal: `dsh plugin add @timsafari/dsh-whisper-voice-input`.
+
+2. If the installer asks to run build scripts, approve: the `prepare` script builds
+   `lib/` with esbuild. The provider row with the model cache path is attached
+   automatically from the package's `cordis.patch.yml`.
+3. Restart DSH. In the voice-input picker choose the **Whisper** provider and the
+   language hint (Russian by default). The first recording downloads the selected
+   model (see the table below) and verifies its hashes; everything after that is
+   offline.
+
+### Option 2 — via the Discover catalog (market index)
+
+1. **Plugins → Experimental plugins** → enable **Custom plugin indexes**.
+2. **Discover** tab → **Add index source** → add the URL:
+   `https://raw.githubusercontent.com/timsafari/dsh-voice-repo/main/plugin-market.json`
+3. Click **Install** on the «Whisper voice input (Russian)» card.
+
+### Option 3 — from source (development)
+
 1. Clone and build:
 
    ```bash
@@ -50,12 +77,12 @@ but are unverified. Node.js and pnpm are only needed to build from source.
        "profile": {
          "bundles": [
            "…",
-           "@local/dsh-whisper-voice-input"
+           "@timsafari/dsh-whisper-voice-input"
          ]
        }
      },
      "dependencies": {
-       "@local/dsh-whisper-voice-input": "link:/absolute/path/to/whisper-voice"
+       "@timsafari/dsh-whisper-voice-input": "link:/absolute/path/to/whisper-voice"
      }
    }
    ```
@@ -65,7 +92,7 @@ but are unverified. Node.js and pnpm are only needed to build from source.
    ```yaml
    - insert:
        - id: speech-to-text-whisper
-         name: '@local/dsh-whisper-voice-input'
+         name: '@timsafari/dsh-whisper-voice-input'
          config:
            dataRoot: !!js dshHomePath('speech-to-text', 'whisper')
    ```
