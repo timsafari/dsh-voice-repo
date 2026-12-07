@@ -1,0 +1,9 @@
+# Build output (rebuilt with `pnpm run build`)
+lib/
+
+# Dependencies
+node_modules/
+
+# Logs and OS noise
+*.log
+.DS_Store

@@ -1,0 +1,5 @@
+- insert:
+    - id: speech-to-text-whisper
+      name: '@local/dsh-whisper-voice-input'
+      config:
+        dataRoot: !!js dshHomePath('speech-to-text', 'whisper')

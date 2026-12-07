@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Whisper voice input (Russian)",
+    "description": "Local Whisper speech-to-text with live dictation, selectable model sizes, and a «Действуй» action trigger.",
+    "detail": "docs/DETAIL.md"
+  }
+}
