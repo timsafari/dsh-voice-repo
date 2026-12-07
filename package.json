@@ -47,6 +47,7 @@
   },
   "scripts": {
     "build": "pnpm dlx esbuild@0.25.10 src/index.ts --bundle --platform=node --format=esm --packages=external --outfile=lib/index.js && pnpm dlx esbuild@0.25.10 src/worker.ts --bundle --platform=node --format=esm --packages=external --outfile=lib/worker.js",
-    "test": "node tests/smoke-client.cjs"
+    "test": "node tests/smoke-client.cjs",
+    "prepare": "pnpm run build"
   }
 }
