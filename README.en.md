@@ -155,6 +155,8 @@ tests/          client-module smoke tests (node tests/smoke-client.cjs)
 - The client module must remain **one CJS file** with a
   `window.__ModuleLoader__.load({id, factory})` factory — a DSH loader constraint.
 
+- Publishing to the plugin library (Discover): see [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
 ## Limitations
 
 - CPU only (INT8). Windows ARM64 and Linux musl are unverified.

@@ -146,6 +146,8 @@ tests/          客户端模块 smoke 测试（node tests/smoke-client.cjs）
 - 客户端模块必须是**单个 CJS 文件**，形如
   `window.__ModuleLoader__.load({id, factory})` —— 这是 DSH 加载器的约束。
 
+- 发布到插件库（Discover）：参见 [docs/PUBLISHING.md](docs/PUBLISHING.md)。
+
 ## 限制
 
 - 仅 CPU（INT8）。Windows ARM64 与 Linux musl 未验证。

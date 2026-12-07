@@ -154,6 +154,8 @@ tests/          smoke-тесты клиентского модуля (node tests
 - Клиентский модуль обязан быть **одним CJS-файлом** с фабрикой
   `window.__ModuleLoader__.load({id, factory})` — ограничение загрузчика DSH.
 
+- Публикация в библиотеку плагинов (Discover): см. [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
 ## Ограничения
 
 - Только CPU (INT8). Windows ARM64 и Linux musl не проверялись.
